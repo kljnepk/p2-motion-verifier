@@ -1,0 +1,45 @@
+{
+  "schema": "p2-r007/1",
+  "source_kind": "SYNTHETIC",
+  "clock_id": "fixture-clock",
+  "features": [
+    "bias",
+    "u",
+    "planned_time",
+    "preload_class"
+  ],
+  "feature_provenance": "predetermined command, time and preload class",
+  "channels": [
+    "load_speed"
+  ],
+  "units_E": "A",
+  "units_W": [
+    "rad/s"
+  ],
+  "n_samples": 64,
+  "dt_s": 0.001,
+  "first_sample_s": 0.001,
+  "grid_tol_s": 1e-07,
+  "sync_tol_s": 0.0001,
+  "lags": [
+    1,
+    2,
+    3
+  ],
+  "band_hz": [
+    16,
+    180
+  ],
+  "min_band_rms": 0.025,
+  "alpha": 0.05,
+  "ridge": 0.01,
+  "deadline_s": 1.0,
+  "qualification_policy": {
+    "min_gain": 0.05,
+    "family_alpha": 0.05,
+    "min_coverage": 0.8,
+    "min_sessions": 3,
+    "min_pairs": 24,
+    "draws": 999
+  }
+}

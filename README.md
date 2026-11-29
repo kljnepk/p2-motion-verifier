@@ -1,2 +1,46 @@
-# p2-motion-verifier
-Research software for testing whether measured motor current can identify the load-side motion from a specific robot movement.
+# P2 Motion Verifier
+
+A robot repeats the same move twice. Both encoder traces look plausible. **Does the reported trace belong to this particular move?** P2 tests whether small variations in the measured motor current help identify the later motion of the load.
+
+![One servo axis. The drive measures current E and an independent encoder measures load motion W. The verifier binds W once, then compares it with E from the same execution.](docs/figures/one-axis.png)
+
+The drive runs its ordinary command. P2 keeps the current trace private, binds one motion record to the execution, then scores the pair with a model fixed in advance. Each operating condition must first show a pairing advantage on separate sessions. A condition that fails this check yields **unable to verify**.
+
+**We welcome collaboration with robotics teams that can record measured motor current and independent load-side motion on a robot or a single-axis test bench.** [One-axis pilot](docs/pilot.md) · [Po polsku](README_PL.md)
+
+## Try the reference implementation
+
+From the repository root, use Python 3.12 and NumPy 2.3.5. The demo generates its own measurements and runs offline.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m p2 demo --out outputs/demo
+python tools/verify_demo.py outputs/demo/summary.json
+```
+
+Use a new output directory for each run. To run the regression suite, use `python -m unittest discover -s tests -v`. The local and two-role protocols can also be tried with `python examples/roles.py`. [Recorded demo output](examples/expected_demo.json)
+
+## What the evidence shows
+
+![Synthetic test with 72 genuine movements per condition. With coupling, 65 were accepted and seven rejected. With independent signals, all 72 were unverifiable.](docs/figures/qualification.png)
+
+The seven rejections were **false alarms** on genuine synthetic movements. The 72 abstentions came from a model that failed qualification. The two physical archives below test whether current or an earlier signal adds information about a particular execution. A benefit on a robot remains to be demonstrated.
+
+| Physical archive | Observation |
+| --- | --- |
+| **K001 motor and bearing rig** · 20 test files per endpoint | Adding current features increased mean normalized prediction error by **4.36% for shaft torque** and **374.13% for speed change**. Neither endpoint improved. |
+| **UCI hydraulic rig** · 441 test cycles | Prediction error fell **4.75%**. Among 435 cycles eligible for matching, **847 of 1,000** within-condition shuffles equalled or exceeded the observed gain (*p* = 0.847). |
+
+Run `python tools/evidence.py` to recompute the aggregates from the included error tables. [Data, figure and provenance](examples/evidence/README.md) · [Related work](docs/related.md)
+
+## Use your own recordings
+
+Provide the approved command and context, measured current, independently measured load motion, and timestamps for both channels. Training, calibration, qualification and testing use separate sessions. The software reports a decision for each identified execution. Hardware isolation and timing at the physical drive require bench validation. [CSV example and data contract](docs/data.md) · [Measurement protocol](docs/method.md)
+
+## Provenance and license
+
+Piotr Wyszyński filed Polish patent application **P.457073** on 22 September 2026. This offline reference implementation was prepared with AI assistance. Software version 0.7.0. [Citation](CITATION.cff)
+
+PolyForm Noncommercial 1.0.0 applies to the software. Commercial use outside its terms requires a separate agreement. [License](LICENSE)

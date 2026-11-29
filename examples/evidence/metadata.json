@@ -1,0 +1,11 @@
+{
+  "uci_observed_gain_on_permutation_eligible_trials": 0.02035063383911397,
+  "k001_test_records": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "table_values": "Prediction-error statistics from prior runs; sensor waveforms are not included."
+}

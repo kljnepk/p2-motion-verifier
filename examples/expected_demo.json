@@ -1,0 +1,74 @@
+{
+  "coupled": {
+    "total": 72,
+    "counts": {
+      "context": {
+        "ACCEPT": 70,
+        "REJECT": 2,
+        "UNVERIFIABLE": 0
+      },
+      "p2": {
+        "ACCEPT": 65,
+        "REJECT": 7,
+        "UNVERIFIABLE": 0
+      }
+    },
+    "qualified_decisions": {
+      "ACCEPT": 65,
+      "REJECT": 7,
+      "UNVERIFIABLE": 0
+    },
+    "common_eligible_mse": {
+      "context": 0.9936639393757084,
+      "p2": 0.0651514409958201,
+      "relative_gain": 0.9344331232984534
+    },
+    "pairing_test": {
+      "trials": 72,
+      "blocks": 12,
+      "matched_sessions": 6,
+      "matched_relative_gain": 0.9344331232984534,
+      "draws": 999,
+      "seed": 1709,
+      "paired_lower_tail_p": 0.001,
+      "observed_mse": 0.06515144099582011,
+      "mean_permuted_mse": 1.5982429152417255
+    }
+  },
+  "null": {
+    "total": 72,
+    "counts": {
+      "context": {
+        "ACCEPT": 64,
+        "REJECT": 8,
+        "UNVERIFIABLE": 0
+      },
+      "p2": {
+        "ACCEPT": 65,
+        "REJECT": 7,
+        "UNVERIFIABLE": 0
+      }
+    },
+    "qualified_decisions": {
+      "ACCEPT": 0,
+      "REJECT": 0,
+      "UNVERIFIABLE": 72
+    },
+    "common_eligible_mse": {
+      "context": 0.9787479381262867,
+      "p2": 0.9791822749007879,
+      "relative_gain": -0.00044376775427257265
+    },
+    "pairing_test": {
+      "trials": 72,
+      "blocks": 12,
+      "matched_sessions": 6,
+      "matched_relative_gain": -0.00044376775427257265,
+      "draws": 999,
+      "seed": 1709,
+      "paired_lower_tail_p": 0.268,
+      "observed_mse": 0.9791822749007879,
+      "mean_permuted_mse": 0.9796566282325094
+    }
+  }
+}

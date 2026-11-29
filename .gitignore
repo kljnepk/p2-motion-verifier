@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+outputs/
+*.sqlite*
+build/
+dist/
+*.egg-info/
+._*
+.AppleDouble/

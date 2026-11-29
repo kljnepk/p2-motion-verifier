@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p2-motion-verifier"
+version = "0.7.0"
+description = "Offline reference verifier for paired actuator and motion measurements"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.3,<2.4"]
+license = {file = "LICENSE"}
+authors = [{name = "Piotr Wyszyński"}]
+
+[project.scripts]
+p2-motion = "p2.cli:main"
+
+[tool.setuptools]
+packages = ["p2"]

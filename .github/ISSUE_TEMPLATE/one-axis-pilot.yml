@@ -1,0 +1,27 @@
+name: One-axis validation pilot
+description: Discuss a bench or robot that could test whether a motion trace belongs to one execution.
+title: "[Pilot] "
+body:
+  - type: markdown
+    attributes:
+      value: "A brief, non-confidential bench description is enough for an initial discussion."
+  - type: textarea
+    id: bench
+    attributes:
+      label: Which axis and movement could you record?
+      description: A repeatable ordinary movement on a robot joint or a servo test bench is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: signals
+    attributes:
+      label: What current and load-side measurements are available?
+      description: Mention measured iq or phase currents, the independent motion sensor, and timing if known.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: What diagnostic or engineering question would you compare against?
+    validations:
+      required: false
