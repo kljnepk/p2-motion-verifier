@@ -3,8 +3,10 @@ message: "Please cite this software if you use it."
 title: "P2 motion verifier (MIC-ABCR)"
 type: software
 version: 0.7.0
+repository-code: "https://github.com/kljnepk/p2-motion-verifier"
 authors:
   - family-names: Wyszyński
     given-names: Piotr
+    orcid: "https://orcid.org/0009-0002-5311-5488"
 license: PolyForm-Noncommercial-1.0.0
 abstract: "Offline reference implementation for comparing measured actuator current with a subsequent, independently recorded motion. Includes qualification, single-use records and archived numerical controls."
