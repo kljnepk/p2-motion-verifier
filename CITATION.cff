@@ -6,5 +6,6 @@ version: 0.7.0
 authors:
   - family-names: Wyszyński
     given-names: Piotr
+    orcid: "https://orcid.org/0009-0002-5311-5488"
 license: PolyForm-Noncommercial-1.0.0
 abstract: "Offline reference implementation for comparing measured actuator current with a subsequent, independently recorded motion. Includes qualification, single-use records and archived numerical controls."
