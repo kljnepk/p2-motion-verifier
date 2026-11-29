@@ -3,6 +3,7 @@ message: "Please cite this software if you use it."
 title: "P2 motion verifier (MIC-ABCR)"
 type: software
 version: 0.7.0
+repository-code: "https://github.com/kljnepk/p2-motion-verifier"
 authors:
   - family-names: Wyszyński
     given-names: Piotr
