@@ -19,6 +19,27 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
+      - name: Verify release manifest
+        run: |
+          python - <<'PY'
+          import hashlib
+          import subprocess
+          from pathlib import Path
+
+          expected = {}
+          for line in Path("SHA256SUMS").read_text(encoding="utf-8").splitlines():
+              digest, sep, path = line.partition("  ")
+              if not sep or not path or path in expected or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                  raise SystemExit(f"Invalid manifest entry: {line!r}")
+              expected[path] = digest
+          tracked = {p.decode("utf-8") for p in subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0") if p} - {"SHA256SUMS"}
+          if set(expected) != tracked:
+              raise SystemExit(f"Manifest coverage mismatch: missing={sorted(tracked - set(expected))}; extra={sorted(set(expected) - tracked)}")
+          bad = [path for path, digest in expected.items() if hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest]
+          if bad:
+              raise SystemExit(f"SHA-256 mismatch: {bad}")
+          print(f"SHA256SUMS PASS: {len(expected)} files")
+          PY
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python examples/roles.py
