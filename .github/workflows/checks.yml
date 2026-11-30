@@ -46,3 +46,14 @@ jobs:
       - run: python tools/evidence.py
       - run: python -m p2 demo --out outputs/demo
       - run: python tools/verify_demo.py outputs/demo/summary.json
+      - name: Build and install wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/p2-wheel" .
+          python -m pip install --no-deps "$RUNNER_TEMP"/p2-wheel/*.whl
+      - name: Verify installed package outside checkout
+        run: |
+          cd "$RUNNER_TEMP"
+          python -I -c 'from importlib.metadata import version; import os, p2; from pathlib import Path; assert p2.__version__ == version("p2-motion-verifier") == "0.7.0"; assert not Path(p2.__file__).resolve().is_relative_to(Path(os.environ["GITHUB_WORKSPACE"]).resolve()); print("Installed P2:", p2.__version__)'
+          p2-motion --help
+          p2-motion demo --out "$RUNNER_TEMP/p2-installed-demo"
+          python "$GITHUB_WORKSPACE/tools/verify_demo.py" "$RUNNER_TEMP/p2-installed-demo/summary.json"
