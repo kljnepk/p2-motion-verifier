@@ -41,6 +41,6 @@ Provide the approved command and context, measured current, independently measur
 
 ## Provenance and license
 
-Piotr Wyszyński filed Polish patent application **P.457073** on 22 September 2026. This offline reference implementation was prepared with AI assistance. Software version 0.7.0. [Citation](CITATION.cff)
+Piotr Wyszyński filed Polish patent application **P.457073** on 22 September 2026. Offline reference implementation, version 0.7.0. [Citation](CITATION.cff)
 
 PolyForm Noncommercial 1.0.0 applies to the software. Commercial use outside its terms requires a separate agreement. [License](LICENSE)
