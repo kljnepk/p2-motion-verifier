@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this software if you use it."
+message: "Please cite this software if you use it. For archived releases, use the citation and license shipped with that release."
 title: "P2 motion verifier (MIC-ABCR)"
 type: software
 version: 0.7.0
@@ -8,5 +8,5 @@ authors:
   - family-names: Wyszyński
     given-names: Piotr
     orcid: "https://orcid.org/0009-0002-5311-5488"
-license: PolyForm-Noncommercial-1.0.0
+license-url: "https://github.com/kljnepk/p2-motion-verifier/blob/main/LICENSE"
 abstract: "Offline reference implementation for comparing measured actuator current with a subsequent, independently recorded motion. Includes qualification, single-use records and archived numerical controls."

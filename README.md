@@ -43,4 +43,4 @@ Provide the approved command and context, measured current, independently measur
 
 Piotr Wyszyński filed Polish patent application **P.457073** on 22 September 2026. Offline reference implementation, version 0.7.0. [Citation](CITATION.cff)
 
-PolyForm Noncommercial 1.0.0 applies to the software. Commercial use outside its terms requires a separate agreement. [License](LICENSE)
+The covered software is free for noncommercial use under the [software license](LICENSE). Commercial use requires a separate paid agreement negotiated and signed with Piotr Wyszyński in advance. The software license grants no patent rights. Earlier distributions retain their original terms. [Licensing inquiries](https://github.com/kljnepk)
