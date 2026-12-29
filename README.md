@@ -6,7 +6,7 @@ A robot repeats the same move twice. Both encoder traces look plausible. **Does 
 
 The drive runs its ordinary command. P2 keeps the current trace private, binds one motion record to the execution, then scores the pair with a model fixed in advance. Each operating condition must first show a pairing advantage on separate sessions. A condition that fails this check yields **unable to verify**.
 
-**We welcome collaboration with robotics teams that can record measured motor current and independent load-side motion on a robot or a single-axis test bench.** [One-axis pilot](docs/pilot.md) · [Po polsku](README_PL.md)
+The next test needs a robot or a single-axis bench with both measured motor current and an independent load-side motion signal. [One-axis pilot](docs/pilot.md) · [Po polsku](README_PL.md)
 
 ## Try the reference implementation
 
@@ -43,4 +43,8 @@ Provide the approved command and context, measured current, independently measur
 
 Piotr Wyszyński filed Polish patent application **P.457073** on 22 September 2026. Offline reference implementation, version 0.7.0. [Citation](CITATION.cff)
 
-The covered software is free for noncommercial use under the [software license](LICENSE). Commercial use requires a separate paid agreement negotiated and signed with Piotr Wyszyński in advance. The software license grants no patent rights. Earlier distributions retain their original terms. [Licensing inquiries](https://github.com/kljnepk)
+**This checkout.** The covered software is free for noncommercial use under the [software license](LICENSE). Commercial use requires a separate paid agreement negotiated and signed with Piotr Wyszyński in advance. The software license grants no patent rights.
+
+**Archived package.** [P2 v0.7.0](https://github.com/kljnepk/p2-motion-verifier/releases/tag/v0.7.0) ships under [PolyForm Noncommercial 1.0.0](https://github.com/kljnepk/p2-motion-verifier/blob/v0.7.0/LICENSE), which includes a patent license provision. Check the license in the copy you received, even when the software version is the same.
+
+For research or licensing inquiries, email [kolejnaepoka@proton.me](mailto:kolejnaepoka@proton.me). Please describe the signals you can measure without sending recordings or confidential details.

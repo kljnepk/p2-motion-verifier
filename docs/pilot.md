@@ -4,9 +4,9 @@ Can measured motor current distinguish two ordinary executions of the same comma
 
 ## First conversation
 
-In this project's **Issues**, choose **New issue → One-axis validation pilot**. A short description of the axis, available signals and the diagnostic you use today is enough. Raw recordings, customer details and firmware can stay private. [Issue form](../.github/ISSUE_TEMPLATE/one-axis-pilot.yml)
+Email [kolejnaepoka@proton.me](mailto:kolejnaepoka@proton.me) with a non-confidential description of the axis, available signals and the diagnostic you use today. For a public technical question, use the [one-axis pilot form](https://github.com/kljnepk/p2-motion-verifier/issues/new?template=one-axis-pilot.yml). Keep raw recordings, customer details and firmware out of public issues.
 
-| The bench team brings | The P2 team brings |
+| The bench team brings | The P2 author provides |
 | --- | --- |
 | One repeatable command, someone familiar with the measurement chain, and a few ordinary runs, ideally at two loads | An offline verifier, an example export, a comparison with the existing monitor and a report that includes negative results |
 
