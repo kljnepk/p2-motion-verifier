@@ -6,7 +6,7 @@ A robot repeats the same move twice. Both encoder traces look plausible. **Does 
 
 The drive runs its ordinary command. P2 keeps the current trace private, binds one motion record to the execution, then scores the pair with a model fixed in advance. Each operating condition must first show a pairing advantage on separate sessions. A condition that fails this check yields **unable to verify**.
 
-The next test needs a robot or a single-axis bench with both measured motor current and an independent load-side motion signal. [One-axis pilot](docs/pilot.md) · [Po polsku](README_PL.md)
+I’m looking for a robot or a single-axis bench where we can record motor current and measure the load’s motion independently. I want to compare P2 with the check you already use. I haven’t yet shown a benefit on a robot. [One-axis pilot](docs/pilot.md) · [Po polsku](README_PL.md)
 
 ## Try the reference implementation
 
@@ -26,7 +26,9 @@ Use a new output directory for each run. To run the regression suite, use `pytho
 
 ![Synthetic test with 72 genuine movements per condition. With coupling, 65 were accepted and seven rejected. With independent signals, all 72 were unverifiable.](docs/figures/qualification.png)
 
-The seven rejections were **false alarms** on genuine synthetic movements. The 72 abstentions came from a model that failed qualification. The two physical archives below test whether current or an earlier signal adds information about a particular execution. A benefit on a robot remains to be demonstrated.
+In the simulation, all 72 movements were genuine. P2 accepted 65 and rejected seven. **All seven rejections were false alarms.** When the two signals were independent, P2 withheld all 72 decisions because the model failed its initial check.
+
+The next two comparisons use archived measurements from test rigs.
 
 | Physical archive | Observation |
 | --- | --- |

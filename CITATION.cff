@@ -1,8 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite this software if you use it. For archived releases, use the citation and license shipped with that release."
+message: "Cite the commit you tested. For a packaged release, use the citation and license included in that package."
 title: "P2 motion verifier (MIC-ABCR)"
 type: software
-version: 0.7.0
 repository-code: "https://github.com/kljnepk/p2-motion-verifier"
 authors:
   - family-names: Wyszyński

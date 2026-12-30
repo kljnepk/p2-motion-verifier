@@ -1,12 +1,12 @@
 # P2 Motion Verifier
 
-Robot wykonuje dwa razy ten sam ruch. Oba zapisy enkodera wyglądają wiarygodnie. **Który zapis pochodzi z tego konkretnego przejazdu?** P2 sprawdza, czy drobne różnice rzeczywistego prądu silnika pozostawiły mierzalny ślad w późniejszym ruchu obciążenia.
+Robot wykonuje dwa razy ten sam ruch. Oba zapisy enkodera wyglądają wiarygodnie. **Który zapis pochodzi z tego konkretnego przejazdu?** P2 sprawdza, czy drobne różnice w przebiegu prądu silnika widać później w ruchu obciążenia.
 
 ![Jedna oś. Napęd mierzy rzeczywisty prąd E, a oddzielny enkoder mierzy ruch obciążenia W. Weryfikator wiąże jeden zapis W z wykonaniem i porównuje go z E.](docs/figures/one-axis.png)
 
-Program zachowuje prąd wewnątrz weryfikatora do chwili, w której zapis ruchu jest już ustalony. Model może dopuścić pomiar dopiero wtedy, gdy w osobnych sesjach potwierdzi, że prąd pomaga rozpoznać właściwe wykonanie w danych warunkach.
+Najpierw program sprawdza na osobnych seriach pomiarów, czy prąd silnika pomaga odróżnić kolejne wykonania tego samego ruchu. Jeśli nie, wstrzymuje ocenę. Przy sprawdzaniu konkretnego przejazdu P2 przyjmuje jeden zapis ruchu. Dopiero wtedy porównuje go z zachowanym zapisem prądu.
 
-**Zapraszam do wspólnej próby zespoły, które mają robota lub stanowisko jednoosiowe i mogą równocześnie rejestrować rzeczywisty prąd silnika oraz niezależny pomiar ruchu obciążenia.** [Zakres eksperymentu](docs/pilot.md) · [English](README.md)
+Szukam robota albo stanowiska z jedną osią, na którym można jednocześnie rejestrować prąd silnika i niezależnie mierzyć ruch obciążenia. Chcę porównać P2 z metodą, której już używacie. Nie wykazałem jeszcze korzyści na robocie. [Zakres eksperymentu](docs/pilot.md) · [English](README.md)
 
 ## Uruchomienie na macOS
 
@@ -32,7 +32,9 @@ bash RUN_MAC.command
 
 ![Dane sztuczne. Przy istniejącym związku prądu i ruchu program zaakceptował 65 z 72 prawidłowych ruchów i odrzucił 7. Bez związku wstrzymał ocenę we wszystkich 72.](docs/figures/qualification.png)
 
-Na stanowisku łożyskowym K001 dołączenie bieżącego prądu zwiększyło błąd prognozy momentu o 4,36%, a zmiany prędkości o 374,13%. Na stanowisku hydraulicznym UCI błąd spadł o 4,75%, jednak przestawienie pomiarów między podobnymi cyklami dało co najmniej tak samo dobry wynik w 847 z 1000 prób. Dlatego kolejną próbę proponujemy na osi z rzeczywistym pomiarem prądu momentotwórczego i enkoderem obciążenia.
+W symulacji wszystkie 72 ruchy były prawidłowe. P2 zaakceptował 65, a siedem odrzucił. **To siedem fałszywych alarmów.** Kiedy oba sygnały były niezależne, program wstrzymał ocenę we wszystkich 72 przypadkach.
+
+Na stanowisku łożyskowym K001 dołączenie bieżącego prądu zwiększyło błąd prognozy momentu o 4,36%, a zmiany prędkości o 374,13%. Na stanowisku hydraulicznym UCI błąd spadł o 4,75%, jednak przestawienie pomiarów między podobnymi cyklami dało co najmniej tak samo dobry wynik w 847 z 1000 prób. Dlatego kolejną próbę proponuję na osi z rzeczywistym pomiarem prądu momentotwórczego i enkoderem obciążenia.
 
 ## Pochodzenie i licencja
 
